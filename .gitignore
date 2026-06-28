@@ -1,0 +1,64 @@
+# =========================================================================
+# GRADLE
+# =========================================================================
+.gradle/
+build/
+
+# Excluir archivos de configuración específicos del usuario en Gradle
+gradle.properties
+# (Opcional) Si manejas llaves o firmas locales en este archivo:
+secret.properties
+
+# IMPORTANTE: NO excluir el Wrapper. 
+# Las siguientes líneas aseguran que el Wrapper SÍ se suba al repositorio
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat
+
+# =========================================================================
+# JAVA / SPRING BOOT
+# =========================================================================
+*.class
+*.log
+*.tar
+*.war
+*.ear
+*.jar
+# Excluir el jar final compilado en la raíz si aplica, 
+# pero la carpeta build/ ya está excluida arriba.
+
+# =========================================================================
+# IDEs (Eclipse, IntelliJ IDEA, NetBeans, VS Code)
+# =========================================================================
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.metadata/
+.classpath
+.project
+.settings/
+*.launch
+
+# NetBeans
+**/nbproject/private/
+**/nbproject/project.properties
+**/nbproject/project.xml
+**/nbbuild/
+**/dist/
+**/nbdist/
+.nb-gradle/
+
+# VS Code
+.vscode/
+
+# =========================================================================
+# SISTEMA OPERATIVO
+# =========================================================================
+.DS_Store
+Thumbs.db

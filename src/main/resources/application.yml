@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: demo
+# Endpoints locales
+app:
+  api:
+    version: v1
+    base-path: /api/${app.api.version}
+    pets:
+      path: ${app.api.base-path}/pets
+
+# Endpoints a consumir
+api:
+  base-url: "https://petstore.swagger.io/v2"
+  endpoint:
+    get-petId: "/pet/{id}"
+    post-pet: "/pet"
