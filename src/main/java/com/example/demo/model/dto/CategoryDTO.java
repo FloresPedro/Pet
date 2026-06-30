@@ -1,12 +1,6 @@
 package com.example.demo.model.dto;
 
-import lombok.Data;
-
-@Data
-public class CategoryDTO {
-
-    private Long id;
-
-    private String name;
+public record CategoryDTO(Long id,
+                          String name) {
 
 }

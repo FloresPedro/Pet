@@ -8,14 +8,14 @@ import org.springframework.web.server.ResponseStatusException;
 public class PetValidate {
 
     public static void validatePost(PetPostInput petValidate){
-        if (petValidate.getName() == null || petValidate.getName().trim().isEmpty()) {
+        if (petValidate.name() == null || petValidate.name().trim().isEmpty()) {
             throw new ResponseStatusException(
                     HttpStatus.METHOD_NOT_ALLOWED,
                     Constants.INVALID_INPUT
             );
         }
 
-        if (petValidate.getPhotoUrls() == null || petValidate.getPhotoUrls().isEmpty()) {
+        if (petValidate.photoUrls() == null || petValidate.photoUrls().isEmpty()) {
             throw new ResponseStatusException(
                     HttpStatus.METHOD_NOT_ALLOWED,
                     Constants.INVALID_ID

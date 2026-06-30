@@ -8,18 +8,18 @@ import com.example.demo.model.dto.PetPostOutput;
 public class UtilsTest {
 
     public static PetDTO petUtil(Long id){
-        return PetDTO.builder().id(id).build();
+        return new PetDTO(id,null,"Chilindrina",null,null,null);
     }
 
     public static PetGetOut petOutUtil(){
-        return PetGetOut.builder().build();
+        return new PetGetOut("1","Chil",null);
     }
 
     public static PetPostOutput petPostOut(){
-        return PetPostOutput.builder().build();
+        return new PetPostOutput("",null,null,"");
     }
 
     public static PetPostInput petPostInput(){
-        return PetPostInput.builder().build();
+        return new PetPostInput("123",null,"ejemplo","");
     }
 }

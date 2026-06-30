@@ -1,20 +1,10 @@
 package com.example.demo.model.dto;
 
-import lombok.Builder;
-import lombok.Data;
-
 import java.time.LocalDateTime;
 
-@Data
-@Builder
-public class PetPostOutput {
-
-    private String transactionId;
-
-    private LocalDateTime dateCreated;
-
-    private PetStatus status;
-
-    private String name;
+public record PetPostOutput (String transactionId,
+                             LocalDateTime dateCreated,
+                             PetStatus status,
+                             String name){
 
 }

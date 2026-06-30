@@ -11,6 +11,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.Objects;
+
 @Service
 public class PetServiceImpl implements PetService {
 
@@ -35,6 +37,15 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public PetPostOutput createPet(PetPostInput pet) {
+        try {
+            PetDTO petFound = client.getPetById(Long.valueOf(pet.id()));
+            if (petFound != null && Objects.equals(petFound.id(), Long.valueOf(pet.id()))){
+                return petMapper.toPetPostResponse(petFound);
+            }
+        } catch (Exception ex){
+            log.info("El elemento no se a creado con anteriodidad: {}",ex.getMessage());
+        }
+
         PetDTO newPet = petMapper.toFullPetDto(pet);
         log.info("Pet to create: {}", pet);
         PetDTO petCreate = client.createPet(newPet);

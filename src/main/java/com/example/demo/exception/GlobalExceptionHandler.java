@@ -2,6 +2,7 @@ package com.example.demo.exception;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -40,5 +41,14 @@ public class GlobalExceptionHandler {
         errorJson.put("status", ex.getStatusCode());
         errorJson.put("code", "0505");
         return ResponseEntity.status(ex.getStatusCode()).body(errorJson);
+    }
+    
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String,Object>> handleAnyError(Exception ex){
+        Map<String, Object> errorJson = new HashMap<>();
+        errorJson.put("mesagge", ex.getMessage());
+        errorJson.put("status", ex.getCause());
+        errorJson.put("code", "0505");
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorJson);
     }
 }
